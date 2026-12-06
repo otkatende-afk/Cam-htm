@@ -1,1 +1,70 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Camera Security Lab</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 25px;
+    }
+    button {
+      padding: 14px;
+      margin: 8px;
+      border-radius: 8px;
+    }
+    video {
+      width: 100%;
+      max-width: 450px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Camera Security Lab</h1>
+<p>Learn how browser camera permissions work.</p>
+
+<button onclick="startCamera()">Start Camera</button>
+<button onclick="stopCamera()">Stop Camera</button>
+
+<p id="status">Camera is off.</p>
+<video id="camera" autoplay playsinline></video>
+
+<script>
+let stream;
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: false
+    });
+
+    document.getElementById("camera").srcObject = stream;
+    document.getElementById("status").textContent =
+      "Camera active with your permission.";
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Camera permission denied or unavailable.";
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  document.getElementById("camera").srcObject = null;
+  document.getElementById("status").textContent = "Camera is off.";
+}
+</script>
+
+</body>
+</html>
+
